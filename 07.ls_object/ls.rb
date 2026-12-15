@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'optparse'
-require_relative 'file_info'
+require_relative 'file_stat'
 require_relative 'ls_command'
 
 options = ARGV.getopts('arl')

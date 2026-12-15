@@ -11,7 +11,7 @@ class LsCommand
 
   def main
     files = read_files
-    files = files.map { |file| FileInfo.new(file) }
+    files = files.map { |file| FileStat.new(file) }
     files = files.reverse if @reverse_mode
     return if files.empty?
 
