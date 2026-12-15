@@ -16,7 +16,7 @@ class LsCommand
     return if files.empty?
 
     if @long_format
-      print_long_format(files)
+      LongFormat.new(files).print
     else
       print_column_format(files)
     end
@@ -30,25 +30,6 @@ class LsCommand
 
   def max_filename_length(files)
     files.map { |file| file.file_name.length }.max
-  end
-
-  def print_long_format(files)
-    total = files.map(&:blocks).sum
-    puts "total #{total}"
-
-    max_length = max_filename_length(files)
-
-    files.each do |file|
-      puts [
-        file.file_mode,
-        file.nlink.to_s.rjust(2),
-        file.owner_name.ljust(10),
-        file.group_name.ljust(6),
-        file.size.to_s.rjust(4),
-        file.mtime.strftime('%_m %e %H:%M'),
-        file.file_name.ljust(max_length)
-      ].join(' ')
-    end
   end
 
   def print_column_format(files)

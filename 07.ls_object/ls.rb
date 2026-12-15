@@ -3,6 +3,7 @@
 require 'optparse'
 require_relative 'file_stat'
 require_relative 'ls_command'
+require_relative 'long_format'
 
 options = ARGV.getopts('arl')
 
